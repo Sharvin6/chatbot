@@ -1,78 +1,44 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🤖 React Native Gemini AI Chatbot
 
-# Getting Started
+A modern, high-performance mobile AI chat application built with **React Native**, **TypeScript**, and **Redux Toolkit**. The app integrates **Google's Gemini 1.5 Flash API** using **RTK Query** for asynchronous data fetching, native markdown rendering, and fluid keyboard-aware UI layouts.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🚀 Key Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+* **Instant Optimistic UI:** Appends user messages to the chat thread immediately upon sending for zero-latency feedback.
+* **RTK Query API Layer:** Handles asynchronous HTTP interactions with the Google Gemini API, including automatic request state management (`isLoading`, error handling).
+* **Native Markdown Rendering:** Uses `react-native-enriched-markdown` to format Gemini responses (code snippets, bold text, bullet points) natively without WebViews.
+* **Fluid Keyboard Handling:** Employs `react-native-keyboard-controller` (`KeyboardStickyView`) to ensure smooth, native input bar transitions when the soft keyboard toggles.
+* **State Management:** Centralized Redux store (`chatSlice`) managing local message history, timestamps, and role-based message layout (User vs. Model).
+* **Type-Safe Architecture:** Built entirely with strict TypeScript interfaces for navigation parameters, API payloads, and component props.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 🛠️ Tech Stack & Dependencies
 
-# OR using Yarn
-yarn start
-```
+* **Framework:** React Native (Fabric / New Architecture)
+* **Language:** TypeScript
+* **State Management:** Redux Toolkit & RTK Query
+* **AI Provider:** Google Gemini API (`gemini-1.5-flash`)
+* **UI Components:** 
+  * `react-native-enriched-markdown`
+  * `react-native-keyboard-controller`
+  * `react-native-safe-area-context`
+  * `@react-navigation/native-stack`
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 📁 Project Architecture
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
+```text
+src/
+├── components/          # Reusable UI elements (e.g., ChatBox input bar)
+├── constants/           # Global configuration & API Key management
+├── navigators/          # React Navigation stacks and type definitions
+├── screens/             # View containers (ChatScreen, HomeScreen)
+├── store/               # Redux state & API layers
+│   ├── api.ts           # RTK Query mutation endpoints for Gemini REST API
+│   ├── chatSlice.ts     # Local UI state slice for conversation history
+│   └── index.ts         # Centralized Redux store configuration
+└── types/               # TypeScript interfaces (Message models, Navigation props)
